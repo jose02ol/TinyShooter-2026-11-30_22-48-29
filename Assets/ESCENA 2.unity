@@ -727,6 +727,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4871861193403723310, guid: f200fde02f6484a62a515648dfb23f34, type: 3}
+      propertyPath: _spawnRate
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 5261104817566536306, guid: f200fde02f6484a62a515648dfb23f34, type: 3}
       propertyPath: m_Name
       value: Portal
@@ -3662,6 +3666,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4871861193403723310, guid: f200fde02f6484a62a515648dfb23f34, type: 3}
+      propertyPath: _spawnRate
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 5261104817566536306, guid: f200fde02f6484a62a515648dfb23f34, type: 3}
       propertyPath: m_Name
       value: Portal (1)
@@ -4567,6 +4575,10 @@ PrefabInstance:
     - target: {fileID: 4776316279316678856, guid: f200fde02f6484a62a515648dfb23f34, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4871861193403723310, guid: f200fde02f6484a62a515648dfb23f34, type: 3}
+      propertyPath: _spawnRate
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 5261104817566536306, guid: f200fde02f6484a62a515648dfb23f34, type: 3}
       propertyPath: m_Name
