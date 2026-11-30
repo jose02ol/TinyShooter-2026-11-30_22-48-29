@@ -1,19 +1,22 @@
+
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class GoalTrigger : MonoBehaviour
 {
+    [SerializeField] private string nextLevel = "ESCENA 2";
+    public static int scoreNivel1 = 0;
+
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.tag == "Luffy")
-        {
-            Debug.Log("Cargando Nivel2");
-            ScoreBoardManager scoreBoardManager =
-                FindAnyObjectByType<ScoreBoardManager>();
+        PlayerInputController1 player =
+            other.GetComponentInParent<PlayerInputController1>();
+            scoreNivel1 = player.GetEnergyCount();
 
-            scoreBoardManager.SaveScore();
-            SceneManager.LoadScene(1);
-            
+        if (player != null)
+        {
+            SceneManager.LoadScene(nextLevel);
         }
     }
 }
+

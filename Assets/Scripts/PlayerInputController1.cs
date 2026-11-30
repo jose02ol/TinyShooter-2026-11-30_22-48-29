@@ -53,6 +53,8 @@ public class PlayerInputController1 : MonoBehaviour
     [SerializeField]
     private Slider _healthBar;
 
+    private bool _isDead = false;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -80,6 +82,11 @@ public class PlayerInputController1 : MonoBehaviour
             Fire();
             _nextFireTime = Time.time + _fireRate;
         }
+    }
+
+    public int GetEnergyCount()
+    {
+        return _energy;
     }
 
     private void Fire()
@@ -158,18 +165,32 @@ public class PlayerInputController1 : MonoBehaviour
         Gizmos.DrawWireSphere(_lookAtPos, 0.2f);
     }
 
-    public void TakeDamage(int damage)
+    
+public void TakeDamage(int damage)
+{
+    if (_isDead) return;
+
+    _health -= damage;
+    _health = Mathf.Max(_health, 0);
+
+    _healthBar.value = _health;
+    _uiManager.UpdateHealth(_health);
+
+    if (_health <= 0)
     {
-        _health -= damage;
+        _isDead = true;
 
-        _healthBar.value = _health;
-        _uiManager.UpdateHealth(_health);
+        Debug.Log("Jugador muerto. Reiniciando: "
+            + SceneManager.GetActiveScene().name);
 
-        if (_health <= 0)
-        {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-        }
+        Time.timeScale = 1f;
+
+        SceneManager.LoadScene(
+            SceneManager.GetActiveScene().buildIndex
+        );
     }
+}
+
 
     public void AddEnergy()
     {

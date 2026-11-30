@@ -67,7 +67,8 @@ public class EnemyNavigator : MonoBehaviour
                 .GetComponent<RocketMover>();
 
             newProjectile.transform.LookAt(
-                _player.GetComponentInChildren<Collider>().bounds.center);
+                _player.GetComponentInChildren<Collider>().bounds.center
+            );
         }
     }
 
@@ -82,11 +83,17 @@ public class EnemyNavigator : MonoBehaviour
     public void TakeDamage(int damage)
     {
         _health -= damage;
-
         _healthBar.value = _health;
 
         if (_health <= 0)
         {
+            EnergyDropper drop = GetComponent<EnergyDropper>();
+
+            if (drop != null)
+            {
+                drop.DropEnergy();
+            }
+
             Destroy(gameObject);
         }
     }
